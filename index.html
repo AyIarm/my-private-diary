@@ -1,0 +1,445 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142f40">
+<title>lala Space ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+
+:root{
+ --bg:#102b3b;
+ --panel:#19394a;
+ --panel2:#204653;
+ --teal:#285d60;
+ --green:#9ebead;
+ --mint:#c6d9cd;
+ --blue:#9eb9c6;
+ --cream:#e6ede7;
+ --muted:#a8bdc2;
+ --line:#365562;
+ --danger:#db9c9c;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:
+ radial-gradient(ellipse at 10% 5%,#27505b 0,transparent 36%),
+ radial-gradient(ellipse at 95% 80%,#183e4c 0,transparent 38%),
+ var(--bg);
+ color:var(--cream);
+ font-family:'DM Sans',sans-serif;
+ min-height:100vh;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1120px;margin:auto;padding:25px 22px 65px}
+.topbar{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:10px 0 25px;
+ border-bottom:1px solid var(--line)
+}
+.logo{font-family:'Playfair Display',serif;font-size:23px}
+.logo span{color:var(--green)}
+.status{font-size:11px;letter-spacing:2px;color:var(--muted)}
+.hero{
+ display:grid;grid-template-columns:1.2fr .8fr;
+ gap:25px;align-items:center;padding:48px 0 35px
+}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--green)}
+h1,h2,h3,p{margin-top:0}
+.hero h1{
+ font:italic clamp(44px,7vw,72px) 'Playfair Display',serif;
+ margin:14px 0;color:var(--cream)
+}
+.hero p{color:var(--muted);line-height:1.8;font-size:14px}
+.hero-art{
+ min-height:220px;border-radius:20px;
+ background:
+ linear-gradient(145deg,#244b54aa,#102d3c88),
+ url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=900')
+ center/cover;
+ border:1px solid #587b78;
+ display:flex;align-items:flex-end;padding:18px
+}
+.hero-art span{
+ font:italic 20px 'Playfair Display',serif;color:#e3eee4
+}
+.nav{
+ display:flex;gap:8px;overflow-x:auto;
+ padding:8px 0 22px;scrollbar-width:none
+}
+.nav button{
+ white-space:nowrap;background:transparent;
+ border:1px solid var(--line);color:var(--muted);
+ padding:11px 17px;border-radius:30px;font-size:12px
+}
+.nav button.active{
+ background:var(--mint);color:#163b42;
+ border-color:var(--mint)
+}
+.page{display:none}
+.page.active{display:block}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:end;margin:15px 0 20px
+}
+.section-head h2{
+ font:italic 30px 'Playfair Display',serif;margin:0
+}
+.section-head p{font-size:12px;color:var(--muted);margin:7px 0 0}
+.grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px
+}
+.card{
+ background:linear-gradient(145deg,#204653,#193847);
+ border:1px solid var(--line);
+ border-radius:17px;padding:20px;
+}
+.stat{font:30px 'Playfair Display',serif;color:var(--mint)}
+.stat-label{font-size:11px;color:var(--muted);margin-top:5px}
+.editor{max-width:760px}
+.field-label{
+ display:block;font-size:11px;color:var(--green);
+ letter-spacing:1px;margin:17px 0 7px
+}
+input,textarea{
+ display:block;width:100%;padding:13px 14px;
+ background:#102d3b;border:1px solid var(--line);
+ color:var(--cream);border-radius:10px;outline:none;
+}
+input:focus,textarea:focus{border-color:var(--green)}
+textarea{min-height:220px;resize:vertical;line-height:1.8}
+input::placeholder,textarea::placeholder{color:#7e9ba4}
+.btn{
+ background:var(--mint);color:#183d43;
+ border:0;border-radius:9px;padding:12px 18px;
+ font-weight:600;font-size:12px
+}
+.btn.secondary{
+ background:#2b505c;color:var(--cream);
+ border:1px solid var(--line)
+}
+.btn.danger{background:#633e48;color:#f1d8d8}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.entry{
+ border-bottom:1px solid var(--line);
+ padding:17px 0;cursor:pointer
+}
+.entry:last-child{border:0}
+.entry h3{
+ font:italic 20px 'Playfair Display',serif;
+ color:var(--mint);margin:6px 0
+}
+.entry p{font-size:12px;color:var(--muted);line-height:1.6;margin:7px 0}
+.date{font-size:10px;letter-spacing:1px;color:#90b1ad}
+.entry:hover h3{color:white}
+.empty{text-align:center;padding:35px;color:var(--muted);font:italic 18px 'Playfair Display',serif}
+.calendar{
+ display:grid;grid-template-columns:repeat(7,1fr);gap:5px
+}
+.day{
+ padding:10px 2px;text-align:center;border-radius:8px;
+ font-size:12px;color:var(--muted)
+}
+.day.has{background:#356467;color:white;cursor:pointer}
+.day.today{outline:1px solid var(--mint)}
+.day-name{font-size:10px;text-align:center;color:var(--green);padding:8px 0}
+footer{
+ text-align:center;border-top:1px solid var(--line);
+ padding-top:25px;margin-top:55px;
+ color:#8da7a9;font-size:10px;letter-spacing:2px
+}
+.lock{
+ max-width:400px;margin:90px auto;text-align:center
+}
+.lock h1{font:italic 45px 'Playfair Display',serif}
+#app{display:none}
+@media(max-width:650px){
+ .app{padding:16px 16px 45px}
+ .hero{grid-template-columns:1fr;padding:35px 0 20px}
+ .hero-art{min-height:155px}
+ .grid{grid-template-columns:1fr 1fr}
+ .card{padding:15px}
+ .section-head h2{font-size:26px}
+ .status{font-size:9px}
+}
+</style>
+</head>
+<body>
+
+<section class="lock" id="login">
+ <div class="eyebrow">A PRIVATE LITTLE UNIVERSE</div>
+ <h1>lala Space.</h1>
+ <p style="color:var(--muted)">Your thoughts belong here.</p>
+ <div class="card">
+  <input id="password" type="password"
+  placeholder="Create or enter your password">
+  <button class="btn" style="width:100%;margin-top:12px"
+  onclick="unlock()">Enter my space ♡</button>
+  <p id="message" style="font-size:12px;margin:13px 0 0"></p>
+ </div>
+ <p style="font-size:10px">A quiet place to keep your memories.</p>
+</section>
+
+<div id="app">
+<div class="app">
+ <div class="topbar">
+  <div class="logo">lala <span>Space.</span></div>
+  <div class="status">PERSONAL JOURNAL · ♡</div>
+ </div>
+
+ <section class="hero">
+  <div>
+   <div class="eyebrow">WELCOME TO YOUR LITTLE WORLD</div>
+   <h1>Dear diary,<br>it's me again.</h1>
+   <p>A little corner of the universe where every thought has a place and every memory matters.</p>
+   <div class="date" id="today"></div>
+  </div>
+  <div class="hero-art"><span>grow gently, little by little.</span></div>
+ </section>
+
+ <nav class="nav">
+  <button class="active" data-page="home">Home</button>
+  <button data-page="journal">Journal</button>
+  <button data-page="calendar">Calendar</button>
+  <button data-page="favorites">Favorites ♡</button>
+  <button data-page="write">New entry +</button>
+ </nav>
+
+ <section class="page active" id="home">
+  <div class="section-head">
+   <div><h2>Your little universe</h2>
+   <p>Every day leaves a little trace.</p></div>
+  </div>
+  <div class="grid">
+   <div class="card"><div class="stat" id="total">0</div>
+   <div class="stat-label">MEMORIES WRITTEN</div></div>
+   <div class="card"><div class="stat" id="favTotal">0</div>
+   <div class="stat-label">FAVORITE MOMENTS</div></div>
+  </div>
+  <div class="section-head" style="margin-top:32px">
+   <div><h2>Recent thoughts</h2>
+   <p>Little pieces of you.</p></div>
+   <button class="btn secondary" onclick="showPage('journal')">See all</button>
+  </div>
+  <div class="card" id="recent"></div>
+ </section>
+
+ <section class="page" id="write">
+  <div class="section-head"><div>
+   <h2 id="editorHeading">A new chapter</h2>
+   <p>Take your time. This space is yours.</p>
+  </div></div>
+  <div class="card editor">
+   <label class="field-label">TITLE</label>
+   <input id="title" placeholder="A thought, a memory, a feeling...">
+   <label class="field-label">DATE</label>
+   <input id="entryDate" type="date">
+   <label class="field-label">YOUR MOOD</label>
+   <select id="mood" style="width:100%;padding:13px;background:#102d3b;color:var(--cream);border:1px solid var(--line);border-radius:10px">
+    <option value="☁️">Cloudy</option>
+    <option value="🌿">Peaceful</option>
+    <option value="🌙">Thoughtful</option>
+    <option value="☀️">Happy</option>
+    <option value="🌧️">A little rainy</option>
+    <option value="🌱">Hopeful</option>
+   </select>
+   <label class="field-label">YOUR WORDS</label>
+   <textarea id="content" placeholder="Write freely. No one is judging your words here..."></textarea>
+   <div class="actions">
+    <button class="btn" onclick="saveEntry()">Save memory ♡</button>
+    <button class="btn secondary" onclick="clearEditor()">Clear</button>
+   </div>
+   <p id="saveMessage" class="date" style="margin-top:14px"></p>
+  </div>
+ </section>
+
+ <section class="page" id="journal">
+  <div class="section-head"><div>
+   <h2>My journal</h2><p>All the things I wanted to remember.</p>
+  </div></div>
+  <div class="card">
+   <input id="search" placeholder="Search memories..." oninput="render()">
+   <div id="entries"></div>
+  </div>
+ </section>
+
+ <section class="page" id="calendar">
+  <div class="section-head"><div>
+   <h2>Memory calendar</h2><p>Find a moment by its date.</p>
+  </div></div>
+  <div class="card">
+   <div style="display:flex;justify-content:space-between;align-items:center">
+    <button class="btn secondary" onclick="changeMonth(-1)">←</button>
+    <h3 id="monthLabel" style="font:italic 20px 'Playfair Display',serif"></h3>
+    <button class="btn secondary" onclick="changeMonth(1)">→</button>
+   </div>
+   <div class="calendar" id="calendarGrid"></div>
+   <p id="calendarResult" class="date" style="margin-top:18px"></p>
+  </div>
+ </section>
+
+ <section class="page" id="favorites">
+  <div class="section-head"><div>
+   <h2>Little treasures ♡</h2>
+   <p>The moments closest to your heart.</p>
+  </div></div>
+  <div class="card" id="favoriteList"></div>
+ </section>
+
+ <footer>MADE OF LITTLE THOUGHTS · LALA SPACE ♡</footer>
+ <div style="text-align:center;margin-top:15px">
+  <button class="btn secondary" onclick="lock()">Lock my diary</button>
+ </div>
+</div>
+</div>
+
+<script>
+const DB="lala_space_secure_v2";
+let key=null,entries=[],editing=null;
+let month=new Date().getMonth(),year=new Date().getFullYear();
+
+const $=id=>document.getElementById(id);
+function b64(bytes){return btoa(String.fromCharCode(...bytes))}
+function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function derive(password,salt){
+ const material=await crypto.subtle.importKey(
+ 'raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey(
+ {name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},
+ material,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function unlock(){
+ const password=$('password').value;
+ if(password.length<10){$('message').textContent='Use at least 10 characters.';return}
+ try{
+  const saved=localStorage.getItem(DB);
+  let salt;
+  if(saved){
+   const data=JSON.parse(saved);
+   salt=unb64(data.salt);
+   key=await derive(password,salt);
+   const raw=await crypto.subtle.decrypt(
+   {name:'AES-GCM',iv:unb64(data.iv)},key,unb64(data.data));
+   entries=JSON.parse(new TextDecoder().decode(raw));
+  }else{
+   salt=crypto.getRandomValues(new Uint8Array(16));
+   key=await derive(password,salt);
+   entries=[];
+   await saveData(salt);
+  }
+  $('login').style.display='none';
+  $('app').style.display='block';
+  $('password').value='';
+  $('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();
+  $('entryDate').value=new Date().toISOString().slice(0,10);
+  render();drawCalendar();
+ }catch(e){key=null;$('message').textContent='Wrong password or diary data could not be opened.'}
+}
+async function saveData(saltOverride){
+ const old=localStorage.getItem(DB);
+ const salt=saltOverride||(old?unb64(JSON.parse(old).salt):crypto.getRandomValues(new Uint8Array(16)));
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,
+ new TextEncoder().encode(JSON.stringify(entries)));
+ localStorage.setItem(DB,JSON.stringify({salt:b64(salt),iv:b64(iv),data:b64(new Uint8Array(encrypted))}));
+}
+function showPage(name){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ $(name).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ if(name==='calendar')drawCalendar();
+}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+
+async function saveEntry(){
+ const title=$('title').value.trim(),content=$('content').value.trim();
+ if(!title||!content){$('saveMessage').textContent='Add a title and your words first.';return}
+ const date=$('entryDate').value||new Date().toISOString().slice(0,10);
+ if(editing!==null){
+  entries[editing]={...entries[editing],title,content,date,mood:$('mood').value};
+ }else{
+  entries.unshift({id:crypto.randomUUID(),title,content,date,mood:$('mood').value,favorite:false});
+ }
+ await saveData();
+ clearEditor();render();$('saveMessage').textContent='Your memory has been saved ♡';
+}
+function clearEditor(){
+ editing=null;$('title').value='';$('content').value='';
+ $('mood').value='🌿';$('editorHeading').textContent='A new chapter';
+ $('entryDate').value=new Date().toISOString().slice(0,10);
+}
+function openEntry(id){
+ const i=entries.findIndex(e=>e.id===id);if(i<0)return;
+ editing=i;const e=entries[i];
+ $('title').value=e.title;$('content').value=e.content;
+ $('entryDate').value=e.date;$('mood').value=e.mood;
+ $('editorHeading').textContent='A little memory';
+ showPage('write');window.scrollTo({top:0,behavior:'smooth'});
+}
+function cardEntry(e){
+ const div=document.createElement('div');div.className='entry';
+ const date=document.createElement('div');date.className='date';
+ date.textContent=e.date+' · '+e.mood;
+ const title=document.createElement('h3');title.textContent=e.title;
+ const text=document.createElement('p');text.textContent=e.content.slice(0,135)+(e.content.length>135?'…':'');
+ const star=document.createElement('button');star.className='btn secondary';
+ star.textContent=e.favorite?'♥':'♡';
+ star.onclick=async ev=>{ev.stopPropagation();e.favorite=!e.favorite;await saveData();render()};
+ div.append(date,title,text,star);div.onclick=()=>openEntry(e.id);return div;
+}
+function render(){
+ $('total').textContent=entries.length;
+ $('favTotal').textContent=entries.filter(e=>e.favorite).length;
+ const q=$('search').value.toLowerCase();
+ const list=$('entries');list.replaceChildren();
+ const filtered=entries.filter(e=>(e.title+' '+e.content).toLowerCase().includes(q));
+ filtered.forEach(e=>list.append(cardEntry(e)));
+ if(!filtered.length)list.innerHTML='<div class="empty">No memories here yet ♡</div>';
+ const recent=$('recent');recent.replaceChildren();
+ entries.slice(0,3).forEach(e=>recent.append(cardEntry(e)));
+ if(!entries.length)recent.innerHTML='<div class="empty">Your first chapter is waiting...</div>';
+ const fav=$('favoriteList');fav.replaceChildren();
+ entries.filter(e=>e.favorite).forEach(e=>fav.append(cardEntry(e)));
+ if(!fav.children.length)fav.innerHTML='<div class="empty">Save a little treasure with ♡</div>';
+}
+function changeMonth(n){
+ month+=n;if(month<0){month=11;year--}
+ if(month>11){month=0;year++}drawCalendar();
+}
+function drawCalendar(){
+ const grid=$('calendarGrid');grid.replaceChildren();
+ $('monthLabel').textContent=new Date(year,month).toLocaleDateString('en',{month:'long',year:'numeric'});
+ ['S','M','T','W','T','F','S'].forEach(d=>{
+  const x=document.createElement('div');x.className='day-name';x.textContent=d;grid.append(x);
+ });
+ const first=new Date(year,month,1).getDay();
+ const total=new Date(year,month+1,0).getDate();
+ for(let i=0;i<first;i++){const x=document.createElement('div');grid.append(x)}
+ for(let d=1;d<=total;d++){
+  const x=document.createElement('div');x.className='day';x.textContent=d;
+  const date=year+'-'+String(month+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+  if(entries.some(e=>e.date===date))x.classList.add('has');
+  if(date===new Date().toISOString().slice(0,10))x.classList.add('today');
+  x.onclick=()=>{
+   const matches=entries.filter(e=>e.date===date);
+   $('calendarResult').textContent=matches.length?matches.map(e=>e.title).join(' · '):'No memories saved on this day.';
+   if(matches.length)showPage('journal');
+   $('search').value=date;render();
+  };
+  grid.append(x);
+ }
+}
+function lock(){
+ key=null;entries=[];
+ $('app').style.display='none';$('login').style.display='block';
+ $('message').textContent='Your space is locked ♡';
+ $('password').value='';
+}
+</script>
+</body>
+</html>
