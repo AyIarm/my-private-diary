@@ -172,17 +172,20 @@ footer{
 <body>
 
 <section class="lock" id="login">
- <div class="eyebrow">A PRIVATE LITTLE UNIVERSE</div>
+ <div class="eyebrow" data-i18n="loginEyebrow">UN PEQUEÑO UNIVERSO PRIVADO</div>
  <h1>lala Space.</h1>
- <p style="color:var(--muted)">Your thoughts belong here.</p>
+ <p style="color:var(--muted)" data-i18n="loginIntro">Tus pensamientos tienen un lugar aquí.</p>
  <div class="card">
   <input id="password" type="password"
-  placeholder="Create or enter your password">
+  placeholder="Crea o escribe tu contraseña" data-i18n-placeholder="passwordPlaceholder">
   <button class="btn" style="width:100%;margin-top:12px"
-  onclick="unlock()">Enter my space ♡</button>
+  onclick="unlock()" data-i18n="enterButton">Entrar a mi espacio ♡</button>
   <p id="message" style="font-size:12px;margin:13px 0 0"></p>
  </div>
- <p style="font-size:10px">A quiet place to keep your memories.</p>
+ <p style="font-size:10px" data-i18n="loginFoot">Un lugar tranquilo para guardar tus recuerdos.</p>
+  <div style="text-align:center;margin-top:12px">
+   <button class="btn secondary" id="loginLanguageToggle" type="button" onclick="toggleLanguage()">ES / EN</button>
+  </div>
 </section>
 
 <div id="app">
@@ -194,65 +197,65 @@ footer{
 
  <section class="hero">
   <div>
-   <div class="eyebrow">WELCOME TO YOUR LITTLE WORLD</div>
-   <h1>Dear diary,<br>it's me again.</h1>
-   <p>A little corner of the universe where every thought has a place and every memory matters.</p>
+   <div class="eyebrow" data-i18n="welcome">BIENVENIDA A TU PEQUEÑO MUNDO</div>
+   <h1 data-i18n-html="heroTitle">Querido diario,<br>soy yo otra vez.</h1>
+   <p data-i18n="heroText">Un pequeño rincón del universo donde cada pensamiento tiene su lugar y cada recuerdo importa.</p>
    <div class="date" id="today"></div>
   </div>
-  <div class="hero-art"><span>grow gently, little by little.</span></div>
+  <div class="hero-art"><span data-i18n="heroQuote">crece con calma, poquito a poco.</span></div>
  </section>
 
  <nav class="nav">
-  <button class="active" data-page="home">Home</button>
-  <button data-page="journal">Journal</button>
-  <button data-page="calendar">Calendar</button>
-  <button data-page="favorites">Favorites ♡</button>
-  <button data-page="write">New entry +</button>
+  <button class="active" data-page="home" data-i18n="navHome">Inicio</button>
+  <button data-page="journal" data-i18n="navJournal">Diario</button>
+  <button data-page="calendar" data-i18n="navCalendar">Calendario</button>
+  <button data-page="favorites" data-i18n="navFavorites">Favoritos ♡</button>
+  <button data-page="write" data-i18n="navWrite">Nueva entrada +</button>
  </nav>
 
  <section class="page active" id="home">
   <div class="section-head">
-   <div><h2>Your little universe</h2>
-   <p>Every day leaves a little trace.</p></div>
+   <div><h2 data-i18n="homeTitle">Tu pequeño universo</h2>
+   <p data-i18n="homeSubtitle">Cada día deja una pequeña huella.</p></div>
   </div>
   <div class="grid">
    <div class="card"><div class="stat" id="total">0</div>
-   <div class="stat-label">MEMORIES WRITTEN</div></div>
+   <div class="stat-label" data-i18n="statWritten">RECUERDOS ESCRITOS</div></div>
    <div class="card"><div class="stat" id="favTotal">0</div>
-   <div class="stat-label">FAVORITE MOMENTS</div></div>
+   <div class="stat-label" data-i18n="statFavorites">MOMENTOS FAVORITOS</div></div>
   </div>
   <div class="section-head" style="margin-top:32px">
-   <div><h2>Recent thoughts</h2>
-   <p>Little pieces of you.</p></div>
-   <button class="btn secondary" onclick="showPage('journal')">See all</button>
+   <div><h2 data-i18n="recentTitle">Pensamientos recientes</h2>
+   <p data-i18n="recentSubtitle">Pequeños fragmentos de ti.</p></div>
+   <button class="btn secondary" onclick="showPage('journal')" data-i18n="seeAll">Ver todo</button>
   </div>
   <div class="card" id="recent"></div>
  </section>
 
  <section class="page" id="write">
   <div class="section-head"><div>
-   <h2 id="editorHeading">A new chapter</h2>
-   <p>Take your time. This space is yours.</p>
+   <h2 id="editorHeading" data-i18n="newChapter">Un nuevo capítulo</h2>
+   <p data-i18n="takeTime">Tómate tu tiempo. Este espacio es tuyo.</p>
   </div></div>
   <div class="card editor">
-   <label class="field-label">TITLE</label>
-   <input id="title" placeholder="A thought, a memory, a feeling...">
-   <label class="field-label">DATE</label>
+   <label class="field-label" data-i18n="labelTitle">TÍTULO</label>
+   <input id="title" placeholder="Un pensamiento, un recuerdo, un sentimiento..." data-i18n-placeholder="titlePlaceholder">
+   <label class="field-label" data-i18n="labelDate">FECHA</label>
    <input id="entryDate" type="date">
-   <label class="field-label">YOUR MOOD</label>
+   <label class="field-label" data-i18n="labelMood">TU ESTADO DE ÁNIMO</label>
    <select id="mood" style="width:100%;padding:13px;background:#102d3b;color:var(--cream);border:1px solid var(--line);border-radius:10px">
-    <option value="☁️">Cloudy</option>
-    <option value="🌿">Peaceful</option>
-    <option value="🌙">Thoughtful</option>
-    <option value="☀️">Happy</option>
-    <option value="🌧️">A little rainy</option>
-    <option value="🌱">Hopeful</option>
+    <option value="☁️" data-i18n="moodCloudy">Nublado</option>
+    <option value="🌿" data-i18n="moodPeaceful">En paz</option>
+    <option value="🌙" data-i18n="moodThoughtful">Pensativa</option>
+    <option value="☀️" data-i18n="moodHappy">Feliz</option>
+    <option value="🌧️" data-i18n="moodRainy">Un poco triste</option>
+    <option value="🌱" data-i18n="moodHopeful">Con esperanza</option>
    </select>
-   <label class="field-label">YOUR WORDS</label>
-   <textarea id="content" placeholder="Write freely. No one is judging your words here..."></textarea>
+   <label class="field-label" data-i18n="labelWords">TUS PALABRAS</label>
+   <textarea id="content" placeholder="Escribe con libertad. Aquí nadie juzga tus palabras..." data-i18n-placeholder="wordsPlaceholder"></textarea>
    <div class="actions">
-    <button class="btn" onclick="saveEntry()">Save memory ♡</button>
-    <button class="btn secondary" onclick="clearEditor()">Clear</button>
+    <button class="btn" onclick="saveEntry()" data-i18n="saveButton">Guardar recuerdo ♡</button>
+    <button class="btn secondary" onclick="clearEditor()" data-i18n="clearButton">Limpiar</button>
    </div>
    <p id="saveMessage" class="date" style="margin-top:14px"></p>
   </div>
@@ -260,17 +263,17 @@ footer{
 
  <section class="page" id="journal">
   <div class="section-head"><div>
-   <h2>My journal</h2><p>All the things I wanted to remember.</p>
+   <h2 data-i18n="journalTitle">Mi diario</h2><p data-i18n="journalSubtitle">Todas las cosas que quiero recordar.</p>
   </div></div>
   <div class="card">
-   <input id="search" placeholder="Search memories..." oninput="render()">
+   <input id="search" placeholder="Buscar recuerdos..." data-i18n-placeholder="searchPlaceholder" oninput="render()">
    <div id="entries"></div>
   </div>
  </section>
 
  <section class="page" id="calendar">
   <div class="section-head"><div>
-   <h2>Memory calendar</h2><p>Find a moment by its date.</p>
+   <h2 data-i18n="calendarTitle">Calendario de recuerdos</h2><p data-i18n="calendarSubtitle">Encuentra un momento por su fecha.</p>
   </div></div>
   <div class="card">
    <div style="display:flex;justify-content:space-between;align-items:center">
@@ -285,25 +288,112 @@ footer{
 
  <section class="page" id="favorites">
   <div class="section-head"><div>
-   <h2>Little treasures ♡</h2>
-   <p>The moments closest to your heart.</p>
+   <h2 data-i18n="favoritesTitle">Pequeños tesoros ♡</h2>
+   <p data-i18n="favoritesSubtitle">Los momentos más cercanos a tu corazón.</p>
   </div></div>
   <div class="card" id="favoriteList"></div>
  </section>
 
- <footer>MADE OF LITTLE THOUGHTS · LALA SPACE ♡</footer>
+ <footer data-i18n="footer">HECHO DE PEQUEÑOS PENSAMIENTOS · LALA SPACE ♡</footer>
  <div style="text-align:center;margin-top:15px">
-  <button class="btn secondary" onclick="lock()">Lock my diary</button>
+  <button class="btn secondary" onclick="lock()" data-i18n="lockButton">Bloquear mi diario</button>
  </div>
 </div>
 </div>
 
 <script>
+
+const translations = {
+ es: {
+  status:"DIARIO PERSONAL · ♡", loginEyebrow:"UN PEQUEÑO UNIVERSO PRIVADO",
+  loginIntro:"Tus pensamientos tienen un lugar aquí.", passwordPlaceholder:"Crea o escribe tu contraseña",
+  enterButton:"Entrar a mi espacio ♡", loginFoot:"Un lugar tranquilo para guardar tus recuerdos.",
+  welcome:"BIENVENIDA A TU PEQUEÑO MUNDO", heroTitle:"Querido diario,<br>soy yo otra vez.",
+  heroText:"Un pequeño rincón del universo donde cada pensamiento tiene su lugar y cada recuerdo importa.",
+  heroQuote:"crece con calma, poquito a poco.", navHome:"Inicio", navJournal:"Diario",
+  navCalendar:"Calendario", navFavorites:"Favoritos ♡", navWrite:"Nueva entrada +",
+  homeTitle:"Tu pequeño universo", homeSubtitle:"Cada día deja una pequeña huella.",
+  statWritten:"RECUERDOS ESCRITOS", statFavorites:"MOMENTOS FAVORITOS",
+  recentTitle:"Pensamientos recientes", recentSubtitle:"Pequeños fragmentos de ti.",
+  seeAll:"Ver todo", newChapter:"Un nuevo capítulo", takeTime:"Tómate tu tiempo. Este espacio es tuyo.",
+  labelTitle:"TÍTULO", titlePlaceholder:"Un pensamiento, un recuerdo, un sentimiento...",
+  labelDate:"FECHA", labelMood:"TU ESTADO DE ÁNIMO", moodCloudy:"Nublado",
+  moodPeaceful:"En paz", moodThoughtful:"Pensativa", moodHappy:"Feliz",
+  moodRainy:"Un poco triste", moodHopeful:"Con esperanza", labelWords:"TUS PALABRAS",
+  wordsPlaceholder:"Escribe con libertad. Aquí nadie juzga tus palabras...",
+  saveButton:"Guardar recuerdo ♡", clearButton:"Limpiar", journalTitle:"Mi diario",
+  journalSubtitle:"Todas las cosas que quiero recordar.", searchPlaceholder:"Buscar recuerdos...",
+  calendarTitle:"Calendario de recuerdos", calendarSubtitle:"Encuentra un momento por su fecha.",
+  favoritesTitle:"Pequeños tesoros ♡", favoritesSubtitle:"Los momentos más cercanos a tu corazón.",
+  footer:"HECHO DE PEQUEÑOS PENSAMIENTOS · LALA SPACE ♡", lockButton:"Bloquear mi diario",
+  newEntry:"Un nuevo capítulo", editEntry:"Un pequeño recuerdo",
+  needFields:"Primero añade un título y escribe algo.", saved:"Tu recuerdo se ha guardado ♡",
+  emptyJournal:"Todavía no hay recuerdos aquí ♡", firstChapter:"Tu primer capítulo te está esperando...",
+  emptyFavorites:"Guarda un pequeño tesoro con ♡", noDay:"No hay recuerdos guardados en este día.",
+  wrongPassword:"Contraseña incorrecta o no se pudieron abrir los datos del diario.",
+  minPassword:"Usa al menos 10 caracteres.", locked:"Tu espacio está bloqueado ♡",
+  weekdays:["D","L","M","X","J","V","S"]
+ },
+ en: {
+  status:"PERSONAL JOURNAL · ♡", loginEyebrow:"A PRIVATE LITTLE UNIVERSE",
+  loginIntro:"Your thoughts belong here.", passwordPlaceholder:"Create or enter your password",
+  enterButton:"Enter my space ♡", loginFoot:"A quiet place to keep your memories.",
+  welcome:"WELCOME TO YOUR LITTLE WORLD", heroTitle:"Dear diary,<br>it's me again.",
+  heroText:"A little corner of the universe where every thought has a place and every memory matters.",
+  heroQuote:"grow gently, little by little.", navHome:"Home", navJournal:"Journal",
+  navCalendar:"Calendar", navFavorites:"Favorites ♡", navWrite:"New entry +",
+  homeTitle:"Your little universe", homeSubtitle:"Every day leaves a little trace.",
+  statWritten:"MEMORIES WRITTEN", statFavorites:"FAVORITE MOMENTS",
+  recentTitle:"Recent thoughts", recentSubtitle:"Little pieces of you.",
+  seeAll:"See all", newChapter:"A new chapter", takeTime:"Take your time. This space is yours.",
+  labelTitle:"TITLE", titlePlaceholder:"A thought, a memory, a feeling...",
+  labelDate:"DATE", labelMood:"YOUR MOOD", moodCloudy:"Cloudy",
+  moodPeaceful:"Peaceful", moodThoughtful:"Thoughtful", moodHappy:"Happy",
+  moodRainy:"A little rainy", moodHopeful:"Hopeful", labelWords:"YOUR WORDS",
+  wordsPlaceholder:"Write freely. No one is judging your words here...",
+  saveButton:"Save memory ♡", clearButton:"Clear", journalTitle:"My journal",
+  journalSubtitle:"All the things I wanted to remember.", searchPlaceholder:"Search memories...",
+  calendarTitle:"Memory calendar", calendarSubtitle:"Find a moment by its date.",
+  favoritesTitle:"Little treasures ♡", favoritesSubtitle:"The moments closest to your heart.",
+  footer:"MADE OF LITTLE THOUGHTS · LALA SPACE ♡", lockButton:"Lock my diary",
+  newEntry:"A new chapter", editEntry:"A little memory",
+  needFields:"Add a title and your words first.", saved:"Your memory has been saved ♡",
+  emptyJournal:"No memories here yet ♡", firstChapter:"Your first chapter is waiting...",
+  emptyFavorites:"Save a little treasure with ♡", noDay:"No memories saved on this day.",
+  wrongPassword:"Wrong password or diary data could not be opened.",
+  minPassword:"Use at least 10 characters.", locked:"Your space is locked ♡",
+  weekdays:["S","M","T","W","T","F","S"]
+ }
+};
+let language=localStorage.getItem("lala_space_language") || "es";
+function tr(key){return translations[language][key] || translations.es[key] || key}
+function applyLanguage(){
+ document.documentElement.lang=language;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=tr(el.dataset.i18n)});
+ document.querySelectorAll("[data-i18n-html]").forEach(el=>{el.innerHTML=tr(el.dataset.i18nHtml)});
+ document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{el.placeholder=tr(el.dataset.i18nPlaceholder)});
+ [document.getElementById("languageToggle"),document.getElementById("loginLanguageToggle")].forEach(toggle=>{
+  if(toggle){toggle.textContent=language==="es"?"ES / EN":"EN / ES";toggle.setAttribute("aria-label",language==="es"?"Cambiar a inglés":"Switch to Spanish")}
+ });
+ const today=document.getElementById("today");
+ if(today) today.textContent=new Date().toLocaleDateString(language==="es"?"es-ES":"en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).toUpperCase();
+ const heading=document.getElementById("editorHeading");
+ if(heading) heading.textContent=editing===null?tr("newEntry"):tr("editEntry");
+ if(document.getElementById("calendarGrid")) drawCalendar();
+}
+function toggleLanguage(){
+ language=language==="es"?"en":"es";
+ localStorage.setItem("lala_space_language",language);
+ applyLanguage();
+ render();
+}
+
 const DB="lala_space_secure_v2";
 let key=null,entries=[],editing=null;
 let month=new Date().getMonth(),year=new Date().getFullYear();
 
 const $=id=>document.getElementById(id);
+applyLanguage();
 function b64(bytes){return btoa(String.fromCharCode(...bytes))}
 function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
 async function derive(password,salt){
@@ -315,7 +405,7 @@ async function derive(password,salt){
 }
 async function unlock(){
  const password=$('password').value;
- if(password.length<10){$('message').textContent='Use at least 10 characters.';return}
+ if(password.length<10){$('message').textContent=tr('minPassword');return}
  try{
   const saved=localStorage.getItem(DB);
   let salt;
@@ -335,10 +425,10 @@ async function unlock(){
   $('login').style.display='none';
   $('app').style.display='block';
   $('password').value='';
-  $('today').textContent=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();
+  $('today').textContent=new Date().toLocaleDateString(language==='es'?'es-ES':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();
   $('entryDate').value=new Date().toISOString().slice(0,10);
-  render();drawCalendar();
- }catch(e){key=null;$('message').textContent='Wrong password or diary data could not be opened.'}
+  applyLanguage();render();drawCalendar();
+ }catch(e){key=null;$('message').textContent=tr('wrongPassword')}
 }
 async function saveData(saltOverride){
  const old=localStorage.getItem(DB);
@@ -358,7 +448,7 @@ document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dat
 
 async function saveEntry(){
  const title=$('title').value.trim(),content=$('content').value.trim();
- if(!title||!content){$('saveMessage').textContent='Add a title and your words first.';return}
+ if(!title||!content){$('saveMessage').textContent=tr('needFields');return}
  const date=$('entryDate').value||new Date().toISOString().slice(0,10);
  if(editing!==null){
   entries[editing]={...entries[editing],title,content,date,mood:$('mood').value};
@@ -366,11 +456,11 @@ async function saveEntry(){
   entries.unshift({id:crypto.randomUUID(),title,content,date,mood:$('mood').value,favorite:false});
  }
  await saveData();
- clearEditor();render();$('saveMessage').textContent='Your memory has been saved ♡';
+ clearEditor();render();$('saveMessage').textContent=tr('saved');
 }
 function clearEditor(){
  editing=null;$('title').value='';$('content').value='';
- $('mood').value='🌿';$('editorHeading').textContent='A new chapter';
+ $('mood').value='🌿';$('editorHeading').textContent=tr('newEntry');
  $('entryDate').value=new Date().toISOString().slice(0,10);
 }
 function openEntry(id){
@@ -378,7 +468,7 @@ function openEntry(id){
  editing=i;const e=entries[i];
  $('title').value=e.title;$('content').value=e.content;
  $('entryDate').value=e.date;$('mood').value=e.mood;
- $('editorHeading').textContent='A little memory';
+ $('editorHeading').textContent=tr('editEntry');
  showPage('write');window.scrollTo({top:0,behavior:'smooth'});
 }
 function cardEntry(e){
@@ -399,13 +489,13 @@ function render(){
  const list=$('entries');list.replaceChildren();
  const filtered=entries.filter(e=>(e.title+' '+e.content).toLowerCase().includes(q));
  filtered.forEach(e=>list.append(cardEntry(e)));
- if(!filtered.length)list.innerHTML='<div class="empty">No memories here yet ♡</div>';
+ if(!filtered.length)list.innerHTML='<div class="empty">'+tr('emptyJournal')+'</div>';
  const recent=$('recent');recent.replaceChildren();
  entries.slice(0,3).forEach(e=>recent.append(cardEntry(e)));
- if(!entries.length)recent.innerHTML='<div class="empty">Your first chapter is waiting...</div>';
+ if(!entries.length)recent.innerHTML='<div class="empty">'+tr('firstChapter')+'</div>';
  const fav=$('favoriteList');fav.replaceChildren();
  entries.filter(e=>e.favorite).forEach(e=>fav.append(cardEntry(e)));
- if(!fav.children.length)fav.innerHTML='<div class="empty">Save a little treasure with ♡</div>';
+ if(!fav.children.length)fav.innerHTML='<div class="empty">'+tr('emptyFavorites')+'</div>';
 }
 function changeMonth(n){
  month+=n;if(month<0){month=11;year--}
@@ -413,8 +503,8 @@ function changeMonth(n){
 }
 function drawCalendar(){
  const grid=$('calendarGrid');grid.replaceChildren();
- $('monthLabel').textContent=new Date(year,month).toLocaleDateString('en',{month:'long',year:'numeric'});
- ['S','M','T','W','T','F','S'].forEach(d=>{
+ $('monthLabel').textContent=new Date(year,month).toLocaleDateString(language==='es'?'es-ES':'en',{month:'long',year:'numeric'});
+ translations[language].weekdays.forEach(d=>{
   const x=document.createElement('div');x.className='day-name';x.textContent=d;grid.append(x);
  });
  const first=new Date(year,month,1).getDay();
@@ -427,7 +517,7 @@ function drawCalendar(){
   if(date===new Date().toISOString().slice(0,10))x.classList.add('today');
   x.onclick=()=>{
    const matches=entries.filter(e=>e.date===date);
-   $('calendarResult').textContent=matches.length?matches.map(e=>e.title).join(' · '):'No memories saved on this day.';
+   $('calendarResult').textContent=matches.length?matches.map(e=>e.title).join(' · '):tr('noDay');
    if(matches.length)showPage('journal');
    $('search').value=date;render();
   };
@@ -437,7 +527,7 @@ function drawCalendar(){
 function lock(){
  key=null;entries=[];
  $('app').style.display='none';$('login').style.display='block';
- $('message').textContent='Your space is locked ♡';
+ $('message').textContent=tr('locked');
  $('password').value='';
 }
 </script>
